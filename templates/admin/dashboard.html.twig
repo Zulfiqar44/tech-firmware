@@ -1,0 +1,48 @@
+{% extends '@EasyAdmin/page/content.html.twig' %}
+
+{% block page_title %}Dashboard{% endblock %}
+
+{% block main %}
+<div class="row g-4">
+    <div class="col-12">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body p-4">
+                <h2 class="h5 mb-1">Welcome to the Firmware Admin Panel</h2>
+                <p class="text-muted mb-4">Use this panel to manage software versions shown on the customer download page.</p>
+
+                <h5 class="mb-3">Quick Actions</h5>
+                <div class="d-flex gap-3 flex-wrap">
+                    <a href="{{ ea_url().setController('App\\Controller\\Admin\\SoftwareVersionCrudController').setAction('index') }}"
+                       class="btn btn-primary">
+                        View All Software Versions
+                    </a>
+                    <a href="{{ ea_url().setController('App\\Controller\\Admin\\SoftwareVersionCrudController').setAction('new') }}"
+                       class="btn btn-success">
+                        + Add New Version
+                    </a>
+                    <a href="/carplay/software-download" target="_blank" class="btn btn-outline-secondary">
+                        View Customer Download Page ↗
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body p-4">
+                <h5 class="mb-3">How to add a new firmware version</h5>
+                <ol class="mb-0" style="font-size:14px; line-height:1.8">
+                    <li>Click <strong>+ Add New Version</strong> above or use the sidebar.</li>
+                    <li>Enter the <strong>Product Family Name</strong> exactly as it appears for existing entries (e.g. <code>MMI Prime CIC</code>).</li>
+                    <li>Enter the <strong>System Version</strong> with the leading <code>v</code> (e.g. <code>v3.3.8.mmipri.c</code>).</li>
+                    <li>Enter the <strong>System Version Alt</strong> — the same string <em>without</em> the leading <code>v</code> (e.g. <code>3.3.8.mmipri.c</code>). This is what customers type on the download page.</li>
+                    <li>Paste the <strong>Download Links</strong> for ST and/or GD variants as applicable.</li>
+                    <li>If this is the newest release, toggle <strong>Is Latest Version</strong> to YES. The system will automatically set all other entries in the same product family to "not latest".</li>
+                    <li>Click <strong>Save</strong>.</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
